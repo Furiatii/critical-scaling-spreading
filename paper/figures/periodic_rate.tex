@@ -1,0 +1,41 @@
+% Compile in this folder: tectonic periodic_rate.tex
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17,
+  academico/.style={
+    width=11.6cm, height=4.8cm, scale only axis=true,
+    at={(1.7cm,0cm)}, anchor=south west,
+    axis line style={line width=0.4pt}, tick style={black, line width=0.4pt},
+    tick align=inside, major tick length=3pt, minor tick length=1.5pt,
+    label style={font=\small}, tick label style={font=\footnotesize},
+    legend style={font=\footnotesize, draw=black, line width=0.4pt,
+                  fill=white, cells={anchor=west}},
+    /pgf/number format/1000 sep={},
+  }}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[academico,
+  xlabel={Macroscopic position $y$}, ylabel={Rate $r(y)$},
+  xmin=-0.62, xmax=1.62, ymin=0.6, ymax=2.4,
+  xtick={-0.5,0,0.5,1,1.5}, ytick={1,2}, yticklabels={$\mu_-$,$\mu_+$}]
+\addplot[black!45, line width=0.4pt, dashed] coordinates {(-0.5,1) (-0.5,2)};
+\addplot[black!45, line width=0.4pt, dashed] coordinates {(0,1) (0,2)};
+\addplot[black!45, line width=0.4pt, dashed] coordinates {(0.5,1) (0.5,2)};
+\addplot[black!45, line width=0.4pt, dashed] coordinates {(1,1) (1,2)};
+\addplot[black!45, line width=0.4pt, dashed] coordinates {(1.5,1) (1.5,2)};
+\addplot[black, line width=1pt] coordinates {(-0.62,2) (-0.5,2)};
+\addplot[black, line width=1pt] coordinates {(-0.5,1) (0,1)};
+\addplot[black, line width=1pt] coordinates {(0,2) (0.5,2)};
+\addplot[black, line width=1pt] coordinates {(0.5,1) (1,1)};
+\addplot[black, line width=1pt] coordinates {(1,2) (1.5,2)};
+\addplot[black, line width=1pt] coordinates {(1.5,1) (1.62,1)};
+\addplot[only marks, mark=*, mark size=2pt, black] coordinates {(-0.5,1) (0,2) (0.5,1) (1,2) (1.5,1)};
+\addplot[only marks, mark=*, mark size=2pt, mark options={fill=white}, black]
+  coordinates {(-0.5,2) (0,1) (0.5,2) (1,1) (1.5,2)};
+\end{axis}
+\path (0cm,-1.25cm) rectangle (13.8cm,5.05cm);
+\end{tikzpicture}
+\end{document}

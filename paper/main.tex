@@ -1,0 +1,523 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,tabularx,xcolor,float}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={The critical scaling regime of a locally regulated branching random walk},
+  pdfauthor={Gabriel Furiati}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Esp}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\lean}[2]{\nolinkurl{#1}\newline{\color{black!60}\nolinkurl{#2}}}
+
+\title{The critical scaling regime of a locally regulated\\ branching random walk:
+validity and failure\\ of the variational formula}
+\author{Gabriel Furiati}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Maillard, Raoul and Tourniaire conjectured that, for a lattice branching random
+walk with carrying capacity \(K\) in an environment varying on the scale
+\(1/\varepsilon\), the rescaled logarithmic population density in the regime
+\(\varepsilon\log K=\kappa\) is given by a variational formula with a cutoff.
+The conjecture is stated informally; we study a precise formulation of it with a
+saturated point source and iterated limits. We prove the formula for every
+\(\kappa>0\) when the growth rate is bounded, uniformly positive and continuous,
+which includes the smooth growth rates of the original work, and for several
+classes of rates with jumps under a condition on their one-sided traces. We also
+show that the formula fails for the wider class of good growth rates: a rate
+that differs from a constant only on one line, or only at one point of space,
+satisfies the definition of a good rate and violates the prediction. The
+statements listed in the appendix are verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+Consider a population living on a one-dimensional lattice, reproducing at a rate
+that depends on position and time on a macroscopic scale \(1/\varepsilon\), and
+limited to \(K\) individuals per site. In \cite{mrt} it is shown that, for large
+but fixed \(K\), the rescaled position of the front converges as
+\(\varepsilon\to0\) to the solution of an ordinary differential equation. The
+opposite order of limits leads to a Fisher--KPP equation and, after a further
+limit, to a Hamilton--Jacobi variational inequality. The two descriptions differ
+in general. The authors conjecture that an interpolating regime appears when
+\(\log K\) and \(1/\varepsilon\) are of the same order, and propose a formula for
+it; they leave the details for future work. Related variational problems with
+trajectory constraints arise in other individual-based models, for instance in
+\cite{champagnat}, and survival thresholds in Hamilton--Jacobi equations are
+studied in \cite{mirrahimi}.
+
+Our results are the following. The formula holds for continuous rates
+(Theorem~\ref{thm:continuous}) and for several families of discontinuous rates
+(Section~\ref{sec:jumps}). It fails for the class of good growth rates of
+\cite[Definition~4]{mrt}, through exceptional values carried by a set of measure
+zero (Section~\ref{sec:counter}). Thus the question is not whether some
+regularity is needed, but which. A necessary and sufficient condition on rates
+with jumps remains open.
+
+\section{Model and conjecture}
+
+\subsection{The particle system}
+
+Let \(d=\Delta t>0\) and \(h=\Delta x>0\). Site \(i\in\Z\) at generation \(k\) has
+macroscopic coordinates \((\varepsilon kd,\varepsilon ih)\). Each individual at
+that site independently produces offspring with law \(\nu_a\), where
+\(a=r(\varepsilon kd,\varepsilon ih)\). The family \((\nu_a)_{a>0}\) is
+increasing for stochastic domination, \(\nu_a(0)=0\), and the mean of \(\nu_a\)
+is \(1+ad\). At most \(K\) offspring survive at each site. Each survivor then
+jumps independently by \(D\in h\Z\), obtained by rounding a centred Gaussian
+variable \(G\) of variance \(d\) to the nearest multiple of \(h\). Initially
+there are \(K\) individuals at the origin.
+
+Let \(N_{\varepsilon,d,h,K}(t,x)\) be the number of individuals at generation
+\(\lfloor t/(\varepsilon d)\rfloor\) and site \(\lfloor x/(\varepsilon h)\rfloor\),
+and set
+\begin{equation}
+ V_{\varepsilon,d,h,K}(t,x)=
+ -\varepsilon\log\bigl(N_{\varepsilon,d,h,K}(t,x)/K\bigr),
+ \label{eq:profile}
+\end{equation}
+with the value \(+\infty\) when the site is empty.
+
+\subsection{The variational formula}
+
+For a path \(z\) with locally square integrable derivative let
+\[
+ A_{r,t}(z;a,b)=\int_a^b\Bigl(\tfrac12\dot z(s)^2-r(t-s,z(s))\Bigr)\,ds .
+\]
+A stopping rule \(\tau\) assigns to each path a time in \([0,t]\) that depends
+only on the path up to that time. The proposed value is
+\begin{equation}
+ v^\kappa(t,x)=\sup_\tau\ \inf\Bigl\{A_{r,t}(z;0,\tau(z)):\ z(0)=x,\ z(t)=0,\
+ A_{r,t}(z;u,\tau(z))<\kappa\ \ \forall u\in[0,\tau(z)]\Bigr\},
+ \label{eq:value}
+\end{equation}
+where the infimum of the empty set is \(+\infty\). The conjecture also requires
+that \(v^\kappa\ge\kappa\) implies \(v^\kappa=+\infty\).
+
+\subsection{Classes of growth rates}
+
+The following definitions are those of \cite{mrt}.
+
+\begin{definition}[Smooth growth rate, {\cite[Definition 3]{mrt}}]
+A function \(r\) on \([0,\infty)\times\R\) with \(0<\underline r\le r\le\bar r\),
+continuously differentiable on \((0,\infty)\times\R\) with bounded partial
+derivatives.
+\end{definition}
+
+\begin{definition}[Good growth rate, {\cite[Definition 4]{mrt}}]
+A function \(r\) for which there are constants \(0<\underline r<\bar r\) and
+smooth growth rates \(\theta_n\le r\le\Theta_n\), with values in
+\([\underline r,\bar r]\), such that the solutions of
+\(\dot x=\sqrt{2\theta_n(t,x)}\) and \(\dot x=\sqrt{2\Theta_n(t,x)}\) started at
+\(x_0\) become uniformly close on every bounded time interval.
+\end{definition}
+
+\subsection{The formulation studied here}
+\label{sec:formulation}
+
+The source states the conjecture informally. We fix the following meaning, and
+every positive or negative statement below refers to it. For all \(t\ge0\),
+\(x\in\R\), \(\kappa>0\) and every neighbourhood \(U\) of \(v^\kappa(t,x)\),
+\begin{equation}
+ \lim_{\substack{d\to0\\ h/d\to0}}\ \limsup_{K\to\infty}\
+ \Prob\bigl\{V_{\kappa/\log K,d,h,K}(t,x)\notin U\bigr\}=0 .
+ \label{eq:limit}
+\end{equation}
+Three points are choices made here: the \(K\) initial individuals at the origin,
+a microscopic representative of the point-source initial condition of
+\cite[(1.8)]{mrt}; the mean \(1+ad\), taken from the assumptions of
+\cite[\S2]{mrt}; and the order of limits with pointwise convergence in
+probability. Appendix~\ref{app:corr} compares each ingredient with the source.
+
+\section{The formula for continuous rates}
+\label{sec:continuous}
+
+\begin{theorem}\label{thm:continuous}
+Let \(r\colon\R^2\to\R\) be Borel, with \(0<r_0\le r\le R\) and \(r\) continuous
+on \([0,\infty)\times\R\). Then for all \(\kappa>0\), \(t\ge0\) and \(x\in\R\),
+\(v^\kappa(t,x)\ge\kappa\) implies \(v^\kappa(t,x)=+\infty\), and
+\eqref{eq:limit} holds.
+\end{theorem}
+
+\begin{corollary}\label{cor:smooth}
+The conclusion holds for every smooth growth rate, and more generally for every
+bounded, uniformly positive Borel rate that is continuously differentiable for
+positive times, even if it jumps at time zero. It also holds for bounded,
+uniformly positive rates that are continuous except at finitely many times in
+every bounded time window.
+\end{corollary}
+
+We outline the argument; the complete proof is the formal one.
+
+\begin{lemma}[Removal of energy concentrations]\label{lem:conc}
+Fix \(t,\kappa,R\) and \(E\), with \(0\le r\le R\). There is \(\ell>0\) with the
+following property. Let \(f\) be a path of energy at most \(E\) and let
+\(e<\kappa/4\), \(s_0\ge0\) with \(e<s_0\ell\). Suppose that every window satisfies
+\(A_{r,t}(f;a,b)\le\kappa+e-s_0(b-a)\) and every prefix satisfies
+\(A_{r,t}(f;0,s)\le c\). Then some path with the same endpoints has
+\(A_{r,t}(\cdot\,;a,b)<\kappa\) on every window and prefixes at most \(c\).
+\end{lemma}
+
+The idea is that a short window violating strict viability must concentrate
+energy. A longer window around it can then be replaced by a straight segment,
+which lowers the total energy by at least \(\kappa/4\). The energy is finite, so
+finitely many replacements suffice; no compactness is used.
+
+\emph{Lower bound on the population.} Given \(c>v^\kappa(t,x)\), one obtains a
+path whose cost is below \(\kappa\) on every window, with a uniform margin, and
+below \(c\) on every prefix. The time interval is divided into blocks, and the
+population in a small window following the path is controlled from below, block by
+block, using independence, second moment estimates and the cap \(K\).
+
+\emph{Upper bound on the population.} Expected numbers of particles are bounded
+by a first moment recursion over blocks of time and cells of space, capped at
+\(K\) per site. A surviving cell has a chain of predecessors, which defines a
+polygonal path satisfying the viability constraints up to a small error. A small
+loss in the growth rate creates the margin \(s_0(b-a)\), and
+Lemma~\ref{lem:conc} turns the approximate path into a strictly viable one. This
+yields \(v^\kappa\) below the observed level and also settles the threshold
+\(v^\kappa\ge\kappa\).
+
+\section{Rates with jumps}
+\label{sec:jumps}
+
+The value of the rate on a discontinuity matters, because an admissible path may
+stay there for a positive time. All rates in this section are Borel with
+\(0<r_0\le r\le R\).
+
+\begin{theorem}[Separated interfaces]\label{thm:interfaces}
+Suppose that on every bounded window of time and space there is a finite division
+of time into slabs, and that on each slab there are finitely many uniformly
+separated Lipschitz curves \(\gamma_j\) such that \(r\) extends continuously from
+each region between them to its closure. Suppose that at interior times
+\begin{equation}
+ r(s,\gamma_j(s))\le\max\{r_j^-(s),\,r_j^+(s)\},
+ \label{eq:traces}
+\end{equation}
+where \(r_j^\pm\) are the two traces. Then \eqref{eq:limit} holds for all
+\(\kappa>0\). Values at the division times are arbitrary within the bounds.
+\end{theorem}
+
+\begin{proof}[Idea of proof]
+It suffices to find continuous \(q^-\le r\le q^+\) such that each path \(f\) of
+bounded energy has a path \(g\) with the same endpoints, nearly the same energy
+and nearly no more cost for \(q^-\) than \(f\) has for \(q^+\), on every window.
+Take Lipschitz regularisations \(q^\pm\) of \(r\). Where the jump is larger than a
+threshold, a Lipschitz field pushes the path slightly towards the side of higher
+rate; where the jump is small, the side is irrelevant up to a small error. An
+averaged additional shift keeps the new path away from thin tubes around the
+curves except for a short total time, and ramps near the division times control
+the energy. Condition \eqref{eq:traces} then bounds \(q^+\) along \(f\) by
+\(q^-\) along \(g\) up to a small error.
+\end{proof}
+
+The theorem covers the periodic rate of \cite[(1.10)]{mrt}, equal to \(\mu_+\) on
+\([0,\tfrac12)\) and \(\mu_-\) on \([\tfrac12,1)\), extended with period one
+(Figure~\ref{fig:periodic}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics{periodic_rate.pdf}
+\caption{The periodic rate of \cite[(1.10)]{mrt}. A filled dot is the value of
+the rate at the jump; an open dot is a value not taken there.}
+\label{fig:periodic}
+\end{figure}
+
+\begin{theorem}[Curves that cross or merge]\label{thm:contacts}
+Let \(\gamma_1,\dots,\gamma_n\) be Lipschitz and let the time boundaries of the
+sets \(\{s:\gamma_i(s)=\gamma_j(s)\}\) have measure zero. For each pattern
+\(\sigma\) of sides let \(q_\sigma\) be continuous on \(\R^2\). Assume that outside
+those boundaries \(r\) equals \(q_\sigma\) in the open region of pattern \(\sigma\),
+and that on the curves \(r\) is at most the value \(q_\sigma\) of some adjacent
+region that actually exists at that time. Then \eqref{eq:limit} holds for all
+\(\kappa>0\).
+\end{theorem}
+
+Contacts may last for whole intervals. A region that has disappeared does not
+provide a trace. The proof removes a finite cover of the exceptional times, of
+small total length, groups coinciding curves on each remaining slab and applies
+Theorem~\ref{thm:interfaces}; stability under a small temporal error concludes.
+
+\begin{theorem}[Further families]\label{thm:further}
+The limit \eqref{eq:limit} holds for all \(\kappa>0\) in each of the following
+cases.
+\begin{enumerate}
+\item \(r(s,y)=b(s)+\sum_j c_j(s)\ind_{\{y\ge\gamma_j(s)\}}\), where \(b\),
+\(c_j\ge0\) and \(\gamma_j\) are continuous; the curves may cross.
+\item \(r\) depends only on space, has left and right limits everywhere and limits
+at \(\pm\infty\), and \(r(y)\le\max\{r(y-),r(y+)\}\).
+\item \(r=1+h(s)\) between two Lipschitz curves and \(1\) outside, where
+\(h\ge0\) is continuous, bounded and tends to zero uniformly as the width
+tends to zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[A band with a jump of fixed height]\label{thm:band}
+Let \(f\) be \(1\)-Lipschitz, \(r(s,y)=2\) if \(|y|<f(s)\) and \(r(s,y)=1\)
+otherwise. Then \eqref{eq:limit} holds for all \(\kappa>0\).
+\end{theorem}
+
+For \(f(s)=\min\{1,\operatorname{dist}(s,C)\}\), where \(C\) is a Cantor set of
+positive measure, the two edges meet on a set of positive measure while the jump
+keeps height one in every open band. Hence the measure-zero hypothesis of
+Theorem~\ref{thm:contacts} is not necessary. The lower bound approximates \(r\)
+from below by continuous rates along a strictly viable path. For the upper bound,
+the band is truncated where it is thin. The times at which a wide enough band is
+sampled are charged to disjoint intervals inside the set of small widths, whose
+measure is small, whereas microscopically thin bands are controlled by the time
+that the random walk spends in them. Both errors enter the cell recursion.
+
+\section{Failure for good growth rates}
+\label{sec:counter}
+
+\subsection{A single point of space}
+
+\begin{theorem}\label{thm:spike}
+Let \(r(s,y)=18\) if \(y=-3\) and \(r(s,y)=1\) otherwise. This rate is good at every
+initial position, and the formulation of Section~\ref{sec:formulation} is false
+for it: at \(\kappa=9\) and \((t,x)=(1,-3)\) one has \(v^\kappa=0\), whereas along
+meshes that avoid the point the log density converges to \(7/2\).
+\end{theorem}
+
+\begin{proof}
+For goodness take the lower envelope \(1\) and upper envelopes equal to \(18\) at
+\(-3\) and to \(1\) outside a window of width \(\delta\). A trajectory crosses the
+window at speed at least \(\sqrt2\), so the two solutions differ by \(O(\delta)\).
+For the value, a reversed path waits at \(-3\) during half of the time, with cost
+\(-9\), and then travels to the origin with cost at most \(17/2\). Its prefixes are
+non-positive and no window cost reaches \(\kappa\), and the stopping rule
+\(\tau=0\) gives the converse inequality. If no lattice point equals \(-3\), the
+process cannot distinguish \(r\) from the constant \(1\), for which Cauchy--Schwarz
+and the straight path give \(v^\kappa=9/2-1=7/2\), and Theorem~\ref{thm:continuous}
+applies.
+\end{proof}
+
+The rate depends on one variable and is piecewise constant, the kind of function
+mentioned in \cite[Example 1]{mrt} as good.
+
+\subsection{A moving line, uniformly over fine meshes}
+
+\begin{theorem}\label{thm:line}
+Let \(r(s,y)=1+\ind_{\{y=3s\}}\) and let \(\nu_a\) be the law of
+\(1+\lfloor ad+U\rfloor\) with \(U\) uniform on \([0,1)\). The rate is good at every
+initial position and \(v^3(1,3)=5/2\). For all \(0<d\le1/4\), \(0<h\le d/10\) and
+\(K\ge2\), with \(\varepsilon=3/\log K\),
+\begin{equation}
+ \Prob\{N_{\varepsilon,d,h,K}(1,3)>0\}\le e\,K^{-1/10}.
+ \label{eq:bound}
+\end{equation}
+Hence \(V_{\varepsilon,d,h,K}(1,3)\to+\infty\) in probability.
+\end{theorem}
+
+\begin{proof}
+\emph{Goodness.} Take the lower envelope \(1\) and the upper envelope
+\(1+\chi_\delta(y-3s)\), with \(\chi_\delta\) smooth, supported in
+\([-\delta,\delta]\), \(0\le\chi_\delta\le1=\chi_\delta(0)\). The upper trajectory
+\(X_\delta\) has speed in \([\sqrt2,2]\), so \(X_\delta(s)-3s\) decreases at rate at
+least one and spends at most \(2\delta\) time units in the strip. Hence
+\(0\le X_\delta(s)-x_0-\sqrt2 s\le 2\delta(2-\sqrt2)\) for every \(x_0\).
+
+\emph{Value.} The reversed path \(z(s)=3(1-s)\) follows the line and has constant
+integrand \(9/2-2=5/2\); it is admissible for every stopping rule since
+\(\kappa=3>5/2\). Conversely, for \(\tau=1\), \(r\le2\) and Cauchy--Schwarz give
+\(A_{r,1}(z;0,1)\ge\frac12(\int_0^1\dot z)^2-2=5/2\).
+
+\emph{Occupation.} Let \(S_j\) be the walk with steps \(D\) from \(0\),
+\(n=\lfloor1/(\varepsilon d)\rfloor\) and
+\(y_\varepsilon=h\lfloor3/(\varepsilon h)\rfloor\). Ignoring the cap,
+\[
+ \Esp N_{\varepsilon,d,h,K}(1,3)\le K\,\Esp\Bigl[\ind_{\{S_n=y_\varepsilon\}}
+ \prod_{j=0}^{n-1}\bigl(1+d+d\,\ind_{\{S_j=3jd\}}\bigr)\Bigr].
+\]
+Tilt each step by \(e^{3D}/M\), \(M=\Esp e^{3D}\). Since \(|D-G|\le h/2\), one has
+\(\log M\le 9d/2+3h/2\), and every site has tilted probability at most
+\(q\le e^{3h}h/\sqrt{2\pi d}\le1/20\). Dropping the final indicator and
+conditioning successively, each new step hits the line with tilted probability at
+most \(q\), so for \(n\ge1\)
+\[
+ \Esp N_{\varepsilon,d,h,K}(1,3)\le
+ K e^{-3y_\varepsilon}M^n(1+2d)(1+d+dq)^{n-1}.
+\]
+Using \(\log(1+u)\le u\), \(nd\le1/\varepsilon\), \(y_\varepsilon\ge3/\varepsilon-h\)
+and \(2d+3h\le1\), the logarithm of the right-hand side is at most
+\(1+\log K-33/(10\varepsilon)\). The case \(n=0\) is immediate. With
+\(\varepsilon\log K=3\) and Markov's inequality this is \eqref{eq:bound}.
+\end{proof}
+
+Figure~\ref{fig:line} shows the mechanism: the variational path stays on the line
+for the whole time interval, whereas a step of the lattice walk rarely lands on
+it. The estimate also covers meshes that do sample the line.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{line_and_mesh.pdf}
+\caption{Schematic picture of the rate of Theorem~\ref{thm:line}. The spatial mesh
+shown meets the line only at the origin.}
+\label{fig:line}
+\end{figure}
+
+\begin{proposition}\label{prop:range}
+For positive \(\varepsilon_K\) with \(\varepsilon_K\log K\to\kappa\in(5/2,33/10)\),
+\(v^\kappa(1,3)=5/2\) while the site is empty with probability tending to one,
+uniformly over the meshes above.
+\end{proposition}
+
+\begin{proof}
+Take \(\kappa<b<33/10\). For large \(K\), \(\varepsilon_K\log K\le b\), and the
+estimate above gives the bound \(\exp(1-(33/10-b)/\varepsilon_K)\to0\).
+\end{proof}
+
+For the exact scale the bound reads \(e\,K^{-p(\kappa)}\) with
+\(p(\kappa)=33/(10\kappa)-1\) (Figure~\ref{fig:exponent}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics{exponent.pdf}
+\caption{The exponent \(p(\kappa)\) on the interval of
+Proposition~\ref{prop:range}. Open dots mark excluded endpoints; the argument
+says nothing about the shaded regions.}
+\label{fig:exponent}
+\end{figure}
+
+\subsection{Dependence on the mesh}
+
+For another Borel rate, good at the origin, the formal development shows that at
+\(\kappa=3\) and \((t,x)=(1,3)\) there is no limit of \(V\) in probability common to
+all admissible meshes, whatever its value; the same holds for the position of the
+rightmost individual. No formula in terms of the rate alone can therefore be valid
+for every good growth rate in this formulation.
+
+\section{The front}
+
+For continuous, bounded, uniformly positive rates the rescaled position of the
+rightmost individual converges in probability, at fixed time and in the same
+order of limits, to \(R_\kappa(t)=\sup\{x:v^\kappa(t,x)<+\infty\}\). The formal
+development also relates the front to the differential equation of \cite{mrt} as
+\(\kappa\to0\), under a Lipschitz condition on the velocity, and to the problem
+without cutoff for large \(\kappa\).
+
+\section{Formal verification}
+
+The results listed in Appendix~\ref{app:lean} are verified in the proof assistant
+Lean~4 \cite{lean}, version 4.33.1, with Mathlib \cite{mathlib} at revision
+\texttt{0df444a360ea}. The audited declarations depend only on the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The only
+unproved placeholder in the code is the statement of the conjecture itself, which
+no proof uses. A formal verification certifies the statements as written in Lean;
+their agreement with the informal conjecture is the subject of
+Appendix~\ref{app:corr}. The proofs outlined in Sections~\ref{sec:continuous}
+and~\ref{sec:jumps} are summaries of the formal ones.
+
+\paragraph{Use of artificial intelligence.} Generative AI systems were used
+extensively to find and write the formal proofs and to draft this manuscript.
+
+\section{Concluding remarks}
+
+In the formulation studied here, the variational formula with a cutoff holds for
+continuous rates and for broad families of rates with jumps, and fails for good
+growth rates whose exceptional values are invisible to the lattice. A natural way
+to repair the statement is to require continuity, or a condition such as
+\eqref{eq:traces} on discontinuities. Finding a necessary and sufficient condition
+is open. So are other initial conditions and stronger modes of convergence.
+
+\appendix
+
+\section{Correspondence with the source}
+\label{app:corr}
+
+\begin{table}[H]
+\caption{Each ingredient of the formal statement and its origin}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}YL{0.20\linewidth}@{}}
+\toprule
+\textbf{Ingredient} & \textbf{In the source \cite{mrt}} & \textbf{Status}\\
+\midrule
+Reproduction, cap \(K\), sampling of \(r\) & \S1.1 & as stated\\
+Discretised Gaussian migration & equation (1.2) & as stated\\
+Value with cutoff; \(v\ge\kappa\Rightarrow v=\infty\) & end of \S1.2 & as stated\\
+Stopping times & equation (1.9) & taken in \([0,t]\)\\
+Rescaled log density & \S1.2 & \(-\varepsilon\log(N/K)\)\\
+Growth rates & Definitions 3 and 4 & \(x_0\) treated as arbitrary\\
+Initial population & equation (1.8): concentrated at the origin & \(K\) at the origin\\
+Mean offspring \(1+ad\) & assumptions of \S2 & imposed\\
+Order of limits and convergence & not specified for the conjecture & chosen,
+see \eqref{eq:limit}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In Theorems~\ref{thm:spike} and~\ref{thm:line} the formal refutations use goodness
+at the origin; goodness at every initial position is verified separately.
+
+\section{Formal declarations}
+\label{app:lean}
+
+\begin{table}[H]
+\caption{Results and the corresponding Lean declarations (folder
+\texttt{CriticalScaling/})}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{0.36\linewidth}Y@{}}
+\toprule
+\textbf{Result} & \textbf{Declaration and file}\\
+\midrule
+Theorem~\ref{thm:continuous} & \lean{Lip2105.continuous_solution}{Continuous/Continuous.lean}\\
+Corollary~\ref{cor:smooth} & \lean{Lip2105.smooth_v3_solution}{Continuous/PiecewiseInTime.lean}\\
+Lemma~\ref{lem:conc} & \lean{Lip2105.concentration}{Continuous/Concentrate.lean}\\
+Theorem~\ref{thm:interfaces} & \lean{Lip2105.piecewise_separated_interfaces_solution}{Interfaces/InterfaceSlabs.lean}\\
+Periodic rate & \lean{Lip2105.periodic_solution}{Jumps/Periodic.lean}\\
+Theorem~\ref{thm:contacts} & \lean{Lip2105.contact_interfaces_solution}{Interfaces/Contacts.lean}\\
+Theorem~\ref{thm:further}, (1) & \lean{Lip2105.crossing_steps_solution}{Jumps/CrossingSteps.lean}\\
+Theorem~\ref{thm:further}, (2) & \lean{Lip2105.regulated_spatial_solution}{Interfaces/RegulatedRates.lean}\\
+Theorem~\ref{thm:further}, (3) & \lean{Lip2105.closing_contact_band_solution}{Band/ClosingBand.lean}\\
+Theorem~\ref{thm:band} & \lean{Lip2105.fixed_band_solution}{Band/Theorem.lean}\\
+Theorem~\ref{thm:spike} & \lean{StationarySpike2105.stationary_spike_disproof}{Counterexamples/StationarySpike.lean}\\
+Theorem~\ref{thm:line} & \lean{Refute2105.disproof}{Counterexamples/MovingLine.lean}\\
+Bound \eqref{eq:bound}; Proposition~\ref{prop:range} & \lean{Refute2105.critical_vacancy_bound}{Counterexamples/AsymptoticScale.lean}\\
+Goodness at every position & \lean{AllStarts2105.line_rate_good_everywhere}{Counterexamples/GoodAtEveryStart.lean}\\
+Dependence on the mesh & \lean{MeshSampling2105.no_mesh_independent_limit}{Counterexamples/MeshDependence.lean}\\
+Convergence of the front & \lean{Lip2105.rightmost_front_converges}{Fronts/Convergence.lean}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{mrt} P.~Maillard, G.~Raoul and J.~Tourniaire. Spreading speed of locally
+regulated population models in macroscopically heterogeneous environments.
+arXiv:2105.06985v3, 2024.
+\bibitem{champagnat} N.~Champagnat, S.~M\'el\'eard, S.~Mirrahimi and V.~C.~Tran.
+From stochastic individual-based models to free-boundary Hamilton--Jacobi
+equations. arXiv:2604.06516v2, 2026.
+\bibitem{mirrahimi} S.~Mirrahimi, G.~Barles, B.~Perthame and P.~E.~Souganidis.
+Singular Hamilton--Jacobi equation for the tail problem. arXiv:1007.2802v2, 2011.
+\bibitem{lean} L.~de~Moura and S.~Ullrich. The Lean 4 theorem prover and
+programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699,
+625--635. Springer, 2021.
+\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In
+\emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs}, 367--381, 2020.
+\end{thebibliography}
+
+\end{document}
