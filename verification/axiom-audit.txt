@@ -1,0 +1,154 @@
+'Refute2105.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.continuous_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.jump_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.periodic_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.lipschitz_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.lipschitzRate_of_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.off_times_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.smooth_v3_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Lip2105.ContinuousStatement : Prop :=
+∀ (r : OMA.S_arxiv_2105_06985.Growth),
+  Measurable (Function.uncurry r) →
+    Lip2105.ContinuousRate r →
+      ∀ (κ : ℝ),
+        0 < κ →
+          ∀ (t : ℝ),
+            0 ≤ t →
+              ∀ (x : ℝ),
+                have v := OMA.S_arxiv_2105_06985.cutoffValue r κ t x;
+                (↑κ ≤ v → v = ⊤) ∧
+                  ∀ U ∈ nhds v,
+                    ∀ (η : ℝ),
+                      0 < η →
+                        ∃ δ,
+                          0 < δ ∧
+                            ∀ (dt dx : ℝ),
+                              0 < dt →
+                                dt < δ →
+                                  0 < dx →
+                                    dx < δ * dt →
+                                      ∀ (ν : OMA.S_arxiv_2105_06985.OffspringLaw),
+                                        OMA.S_arxiv_2105_06985.ValidOffspring ν dt →
+                                          ∃ K₀,
+                                            ∀ (K : ℕ),
+                                              max 2 K₀ ≤ K →
+                                                (OMA.S_arxiv_2105_06985.tapeLaw r ν (κ / Real.log ↑K) dt dx)
+                                                    {ω | OMA.S_arxiv_2105_06985.logDensity κ dt dx t x K ω ∉ U} <
+                                                  ENNReal.ofReal η
+def Lip2105.Conclusion : OMA.S_arxiv_2105_06985.Growth → Prop :=
+fun r =>
+  ∀ (κ : ℝ),
+    0 < κ →
+      ∀ (t : ℝ),
+        0 ≤ t →
+          ∀ (x : ℝ),
+            have v := OMA.S_arxiv_2105_06985.cutoffValue r κ t x;
+            (↑κ ≤ v → v = ⊤) ∧
+              ∀ U ∈ nhds v,
+                ∀ (η : ℝ),
+                  0 < η →
+                    ∃ δ,
+                      0 < δ ∧
+                        ∀ (dt dx : ℝ),
+                          0 < dt →
+                            dt < δ →
+                              0 < dx →
+                                dx < δ * dt →
+                                  ∀ (ν : OMA.S_arxiv_2105_06985.OffspringLaw),
+                                    OMA.S_arxiv_2105_06985.ValidOffspring ν dt →
+                                      ∃ K₀,
+                                        ∀ (K : ℕ),
+                                          max 2 K₀ ≤ K →
+                                            (OMA.S_arxiv_2105_06985.tapeLaw r ν (κ / Real.log ↑K) dt dx)
+                                                {ω | OMA.S_arxiv_2105_06985.logDensity κ dt dx t x K ω ∉ U} <
+                                              ENNReal.ofReal η
+'Lip2105.continuous_matches_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.periodic_matches_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.action_eq_off_countable_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cutoffValue_eq_off_countable_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.finite_time_modification_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationarySpike2105.rate_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationarySpike2105.spike_cutoffValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationarySpike2105.constant_rate_cutoffValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationarySpike2105.stationary_spike_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.moving_monotone_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.monotone_spatial_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.moving_step_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.path_sandwich_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_offset_avoiding_interfaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cost_le_of_path_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cost_le_of_bad_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.energy_le_of_velocity_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.path_sandwich_of_time_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.path_sandwich_of_uniform_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.crossing_steps_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.crossing_pair_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.lipschitz_envelopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.trace_transport_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_lipschitz_trace_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_path_of_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.transfers_of_envelope_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_partition_ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_ramped_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_separated_interface_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_ramped_path_avoiding_interfaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.transfers_of_interface_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.separated_local_envelope_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.transfers_of_interface_field_with_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.chart_displacement_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.finite_uniform_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.patch_slab_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.separated_slabs_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.path_sandwich_of_separated_time_slabs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.piecewise_separated_interfaces_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.separated_chart_of_closed_regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.path_sandwich_of_compact_null_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.compact_null_cut_interfaces_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.contact_interfaces_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.crossingBand_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.regulated_finite_oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.regulated_trace_preserving_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.regulated_spatial_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.closing_contact_band_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.vanishing_contact_band_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.exists_positive_boundary_band_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.rounded_gaussian_conv_point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.rounded_gaussian_visit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.centeredBandVisitMoment_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.lin_centeredBand_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.fixed_band_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cantor_band_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.fixed_band_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.fixed_band_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cantor_band_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllStarts2105.line_rate_good_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllStarts2105.spike_rate_good_everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refute2105.vacancy_with_scale_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refute2105.approximate_scale_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refute2105.eventually_infinite_logDensity_of_approximate_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Refute2105.critical_vacancy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.low_edge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.high_edge_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.continuous_hasFrontMeshLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.no_front_mesh_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.no_joint_front_mesh_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.sampledRate_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.sampledRate_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.sampled_action_eq_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.sampled_value_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.matching_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.matching_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.no_mesh_independent_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.no_joint_mesh_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeshSampling2105.disproof_by_mesh_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.rightmost_front_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.finite_profile_le_ode_add_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.uncutoffValue_le_cutoffValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cutoffValue_eq_uncutoffValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cutoffValue_eq_zero_iff_uncutoffValue_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.cutoff_fronts_close_to_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.occupation_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lip2105.far_front_eventually_vacant' depends on axioms: [propext, Classical.choice, Quot.sound]

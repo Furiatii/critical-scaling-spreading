@@ -64,6 +64,11 @@ axioms (the single `sorry` allowed is the conjecture itself in
 `CriticalScaling/Model/Statement.lean`), and on any axiom other than `propext`,
 `Classical.choice` and `Quot.sound`. A full run takes tens of minutes.
 
+A report of a complete run, with its limitations, is in
+[verification](verification/README.md). The same script runs on GitHub Actions:
+
+[![verify](https://github.com/Furiatii/critical-scaling-spreading/actions/workflows/verify.yml/badge.svg)](https://github.com/Furiatii/critical-scaling-spreading/actions/workflows/verify.yml)
+
 ## Layout
 
 | Folder | Content |
