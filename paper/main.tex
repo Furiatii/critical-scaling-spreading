@@ -7,6 +7,8 @@
 \usepackage{graphicx,booktabs,tabularx,xcolor,float}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\emergencystretch=2em
 
 \graphicspath{{figures/}}
 \hypersetup{pdftitle={The critical scaling regime of a locally regulated branching random walk},
@@ -29,7 +31,9 @@
 
 \title{The critical scaling regime of a locally regulated\\ branching random walk:
 validity and failure\\ of the variational formula}
-\author{Gabriel Furiati}
+\author{Gabriel Furiati\\
+\small Universidade Federal Fluminense, Brazil\\
+\small\href{mailto:gabrielfuriati@id.uff.br}{gabrielfuriati@id.uff.br}}
 \date{December 2026}
 
 \begin{document}
@@ -47,8 +51,16 @@ which includes the smooth growth rates of the original work, and for several
 classes of rates with jumps under a condition on their one-sided traces. We also
 show that the formula fails for the wider class of good growth rates: a rate
 that differs from a constant only on one line, or only at one point of space,
-satisfies the definition of a good rate and violates the prediction. The
-statements listed in the appendix are verified in Lean~4.
+satisfies the definition of a good rate and violates the prediction: in an
+explicit example with \(K=10^{60}\) the formula predicts about \(10^{10}\)
+individuals at a site where the probability of finding even one is below
+\(3\times10^{-6}\). The statements listed in the appendix are verified in
+Lean~4 with Mathlib, and the code is public.
+\medskip
+
+\noindent\textbf{Keywords:} branching random walk, carrying capacity,
+Hamilton--Jacobi equation, spreading speed, formal verification.\\
+\textbf{MSC 2020:} 60J80, 60F10, 35F21, 68V15.
 \end{abstract}
 
 \section{Introduction}
@@ -74,6 +86,39 @@ Our results are the following. The formula holds for continuous rates
 zero (Section~\ref{sec:counter}). Thus the question is not whether some
 regularity is needed, but which. A necessary and sufficient condition on rates
 with jumps remains open.
+
+The failure is not a statement about the growth rates that motivate the
+conjecture. Smooth rates, and every rate covered by
+Theorems~\ref{thm:continuous}--\ref{thm:band}, satisfy the formula. What fails is
+the generality of Definition~4, which admits rates that differ from a regular one
+on a null set; such values cannot be seen by a lattice that avoids that set, but
+they change the variational problem. Table~\ref{tab:summary} summarises the
+results.
+
+\begin{table}[ht]
+\caption{Summary of the results in the formulation of
+Section~\ref{sec:formulation}}
+\label{tab:summary}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{0.42\linewidth}L{0.15\linewidth}Y@{}}
+\toprule
+\textbf{Class of growth rates} & \textbf{Formula} & \textbf{Where}\\
+\midrule
+Continuous, bounded, uniformly positive (includes smooth rates) & holds &
+Thm.~\ref{thm:continuous}\\
+Separated interfaces with trace condition \eqref{eq:traces}; periodic rate of
+\cite[(1.10)]{mrt} & holds & Thm.~\ref{thm:interfaces}\\
+Contacts and crossings of interfaces; further families & holds &
+Thms.~\ref{thm:contacts},~\ref{thm:further}\\
+Band of fixed height, including fat Cantor contacts & holds &
+Thm.~\ref{thm:band}\\
+Good rates (Def.~4): one point, or one moving line, of higher rate & fails &
+Thms.~\ref{thm:spike},~\ref{thm:line}\\
+Necessary and sufficient condition for rates with jumps & open & ---\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Model and conjecture}
 
@@ -168,7 +213,9 @@ uniformly positive rates that are continuous except at finitely many times in
 every bounded time window.
 \end{corollary}
 
-We outline the argument; the complete proof is the formal one.
+We sketch the argument. The complete proof is the formal one in Lean
+(Appendix~\ref{app:lean}); the sketches in this section and the next summarise it
+and are not self-contained.
 
 \begin{lemma}[Removal of energy concentrations]\label{lem:conc}
 Fix \(t,\kappa,R\) and \(E\), with \(0\le r\le R\). There is \(\ell>0\) with the
@@ -368,6 +415,25 @@ and \(2d+3h\le1\), the logarithm of the right-hand side is at most
 Figure~\ref{fig:line} shows the mechanism: the variational path stays on the line
 for the whole time interval, whereas a step of the lattice walk rarely lands on
 it. The estimate also covers meshes that do sample the line.
+Figure~\ref{fig:bound} compares the two sides at \((t,x)=(1,3)\), \(\kappa=3\).
+The formula (solid) predicts \(K^{1/6}\) individuals, since the level is
+\(1-v^\kappa/\kappa=1/6\). The proved bound (dashed) shows that the probability
+of finding even one is at most \(e\,K^{-1/10}\). At \(K=10^{60}\) this is about
+\(10^{10}\) individuals predicted against a probability below
+\(3\times10^{-6}\) of finding one. The dashed curve is a proved bound, not a
+simulation.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{formula_vs_bound.pdf}
+\caption{Left: the path used by the formula follows the moving line, while the
+lattice points (circles) almost never lie on it. Right: at \((t,x)=(1,3)\), as
+\(K=10^{n}\) grows, the number of individuals predicted by the formula
+(solid, \(\log_{10}K^{1/6}\)) and the proved upper bound on the probability that
+the site is occupied (dashed, \(\log_{10}(e\,K^{-1/10})\)). Both are
+\(\log_{10}\) values.}
+\label{fig:bound}
+\end{figure}
 
 \begin{figure}[ht]
 \centering
@@ -410,9 +476,13 @@ for every good growth rate in this formulation.
 
 \section{The front}
 
-For continuous, bounded, uniformly positive rates the rescaled position of the
-rightmost individual converges in probability, at fixed time and in the same
-order of limits, to \(R_\kappa(t)=\sup\{x:v^\kappa(t,x)<+\infty\}\). The formal
+\begin{proposition}\label{prop:front}
+Let \(r\) be as in Theorem~\ref{thm:continuous}. The rescaled position of the
+rightmost individual at time \(t\) converges in probability, in the same order of
+limits as \eqref{eq:limit}, to \(R_\kappa(t)=\sup\{x:v^\kappa(t,x)<+\infty\}\).
+\end{proposition}
+
+The formal
 development also relates the front to the differential equation of \cite{mrt} as
 \(\kappa\to0\), under a Lipschitz condition on the velocity, and to the problem
 without cutoff for large \(\kappa\).
@@ -422,12 +492,22 @@ without cutoff for large \(\kappa\).
 The results listed in Appendix~\ref{app:lean} are verified in the proof assistant
 Lean~4 \cite{lean}, version 4.33.1, with Mathlib \cite{mathlib} at revision
 \texttt{0df444a360ea}. The audited declarations depend only on the standard axioms
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The only
+\texttt{propext}, \texttt{Classical.\allowbreak choice} and
+\texttt{Quot.\allowbreak sound}. The only
 unproved placeholder in the code is the statement of the conjecture itself, which
 no proof uses. A formal verification certifies the statements as written in Lean;
 their agreement with the informal conjecture is the subject of
 Appendix~\ref{app:corr}. The proofs outlined in Sections~\ref{sec:continuous}
 and~\ref{sec:jumps} are summaries of the formal ones.
+
+\paragraph{Availability.} The Lean sources, the audit of axioms, the kernel
+replay script \texttt{verify.py} and a report of a complete run are in the
+repository
+\begin{center}\href{https://github.com/Furiatii/critical-scaling-spreading}{\nolinkurl{github.com/Furiatii/critical-scaling-spreading}}\end{center}
+\noindent The Lean files of
+the run are those of commit \texttt{4b052b0}. The report describes the
+environment and its limitations; in particular, it was run with a local copy of
+Mathlib.
 
 \paragraph{Use of artificial intelligence.} Generative AI systems were used
 extensively to find and write the formal proofs and to draft this manuscript.
@@ -498,7 +578,7 @@ Theorem~\ref{thm:line} & \lean{Refute2105.disproof}{Counterexamples/MovingLine.l
 Bound \eqref{eq:bound}; Proposition~\ref{prop:range} & \lean{Refute2105.critical_vacancy_bound}{Counterexamples/AsymptoticScale.lean}\\
 Goodness at every position & \lean{AllStarts2105.line_rate_good_everywhere}{Counterexamples/GoodAtEveryStart.lean}\\
 Dependence on the mesh & \lean{MeshSampling2105.no_mesh_independent_limit}{Counterexamples/MeshDependence.lean}\\
-Convergence of the front & \lean{Lip2105.rightmost_front_converges}{Fronts/Convergence.lean}\\
+Proposition~\ref{prop:front} & \lean{Lip2105.rightmost_front_converges}{Fronts/Convergence.lean}\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -513,11 +593,11 @@ equations. arXiv:2604.06516v2, 2026.
 \bibitem{mirrahimi} S.~Mirrahimi, G.~Barles, B.~Perthame and P.~E.~Souganidis.
 Singular Hamilton--Jacobi equation for the tail problem. arXiv:1007.2802v2, 2011.
 \bibitem{lean} L.~de~Moura and S.~Ullrich. The Lean 4 theorem prover and
-programming language. In \emph{Automated Deduction -- CADE 28}, LNCS 12699,
-625--635. Springer, 2021.
+programming language. In \emph{Automated Deduction -- CADE 28}, LNAI 12699,
+625--635. Springer, 2021. doi:10.1007/978-3-030-79876-5\_37.
 \bibitem{mathlib} The mathlib Community. The Lean mathematical library. In
 \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified
-Programs and Proofs}, 367--381, 2020.
+Programs and Proofs}, 367--381, 2020. doi:10.1145/3372885.3373824.
 \end{thebibliography}
 
 \end{document}
