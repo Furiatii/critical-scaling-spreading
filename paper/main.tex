@@ -8,6 +8,7 @@
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
+\usepackage[authoryear,round]{natbib}
 \emergencystretch=2em
 
 \graphicspath{{figures/}}
@@ -32,57 +33,77 @@
 \title{The critical scaling regime of a locally regulated\\ branching random walk:
 validity and failure\\ of the variational formula}
 \author{Gabriel Furiati\\
-\small Universidade Federal Fluminense, Brazil\\
-\small\href{mailto:gabrielfuriati@id.uff.br}{gabrielfuriati@id.uff.br}}
-\date{December 2026}
+\small Universidade Federal Fluminense, Niter\'oi, Brazil\\
+\small Corresponding author: \href{mailto:gabrielfuriati@id.uff.br}{gabrielfuriati@id.uff.br}}
+\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Maillard, Raoul and Tourniaire conjectured that, for a lattice branching random
-walk with carrying capacity \(K\) in an environment varying on the scale
-\(1/\varepsilon\), the rescaled logarithmic population density in the regime
-\(\varepsilon\log K=\kappa\) is given by a variational formula with a cutoff.
-The conjecture is stated informally; we study a precise formulation of it with a
-saturated point source and iterated limits. We prove the formula for every
-\(\kappa>0\) when the growth rate is bounded, uniformly positive and continuous,
-which includes the smooth growth rates of the original work, and for several
-classes of rates with jumps under a condition on their one-sided traces. We also
-show that the formula fails for the wider class of good growth rates: a rate
-that differs from a constant only on one line, or only at one point of space,
-satisfies the definition of a good rate and violates the prediction: in an
+A population with a finite carrying capacity \(K\) spreads through an environment
+whose quality varies on a scale \(1/\varepsilon\) much larger than the individuals.
+Maillard, Raoul and Tourniaire (2024) showed that two natural descriptions of
+the spreading front, obtained from different orders of limits, differ in general,
+and conjectured that the regime \(\varepsilon\log K=\kappa\) interpolates between
+them through a variational formula with a cutoff at \(\kappa\). The conjecture is
+stated informally. We give a precise formulation for a lattice branching random
+walk, with a saturated point source and iterated limits, and determine when the
+formula is correct. It holds for every \(\kappa>0\) when the growth rate is
+bounded, uniformly positive and continuous, which includes the smooth rates of
+the original work, and for several classes of rates with jumps under a condition
+on their one-sided traces. It fails for the wider class of good growth rates: a
+rate that differs from a constant only on one line, or at one point of space, is
+good in the sense of the original definition but violates the prediction. In an
 explicit example with \(K=10^{60}\) the formula predicts about \(10^{10}\)
 individuals at a site where the probability of finding even one is below
-\(3\times10^{-6}\). The statements listed in the appendix are verified in
-Lean~4 with Mathlib, and the code is public.
+\(3\times10^{-6}\). The statements are verified in Lean~4, and the code is public.
 \medskip
 
-\noindent\textbf{Keywords:} branching random walk, carrying capacity,
-Hamilton--Jacobi equation, spreading speed, formal verification.\\
+\noindent\textbf{Keywords:} branching random walk, carrying capacity, spreading
+speed, heterogeneous environment, Hamilton--Jacobi equation, formal verification.\\
 \textbf{MSC 2020:} 60J80, 60F10, 35F21, 68V15.
 \end{abstract}
 
 \section{Introduction}
 
+How fast does a population invade an environment whose quality is not uniform?
+The answer depends on how the population is described. For a large but finite
+population, the individual-based description and the deterministic one
+(a reaction--diffusion equation) can predict different fronts, because the
+deterministic equation allows arbitrarily small densities to grow, while a finite
+population has no individuals below a density of order \(1/K\), where \(K\) is the
+carrying capacity. In deterministic models of population spread this has long been
+recognised as an artefact: Mollison named it the atto-fox problem
+\citep{mollison}. For fronts of the Fisher--KPP type, imposing a cutoff at density
+\(1/K\) changes the velocity by a correction of order \((\log K)^{-2}\)
+\citep{brunet}. In a habitat that is heterogeneous on a large scale, such as a
+mountain range or a temperature or precipitation gradient, the interplay of the
+two effects is described in \citet{mrt}; spreading speeds of the deterministic
+equation in slowly varying environments are studied in \citep{hamel}. This paper
+studies the regime in which the environment's scale and the population size are
+linked by \(\varepsilon\log K=\kappa\), and asks for which environments the
+proposed description of that regime is correct.
+
 Consider a population living on a one-dimensional lattice, reproducing at a rate
 that depends on position and time on a macroscopic scale \(1/\varepsilon\), and
-limited to \(K\) individuals per site. In \cite{mrt} it is shown that, for large
+limited to \(K\) individuals per site. In \citet{mrt} it is shown that, for large
 but fixed \(K\), the rescaled position of the front converges as
 \(\varepsilon\to0\) to the solution of an ordinary differential equation. The
 opposite order of limits leads to a Fisher--KPP equation and, after a further
 limit, to a Hamilton--Jacobi variational inequality. The two descriptions differ
 in general. The authors conjecture that an interpolating regime appears when
 \(\log K\) and \(1/\varepsilon\) are of the same order, and propose a formula for
-it; they leave the details for future work. Related variational problems with
-trajectory constraints arise in other individual-based models, for instance in
-\cite{champagnat}, and survival thresholds in Hamilton--Jacobi equations are
-studied in \cite{mirrahimi}.
+it; they leave the details for future work. Hamilton--Jacobi equations with
+constraints, which account for the extinction of the population in parts of the
+space, also arise from other individual-based models
+\citep{champagnat,champagnatmeleard}, and survival thresholds are studied in
+\citep{mirrahimi}.
 
 Our results are the following. The formula holds for continuous rates
 (Theorem~\ref{thm:continuous}) and for several families of discontinuous rates
 (Section~\ref{sec:jumps}). It fails for the class of good growth rates of
-\cite[Definition~4]{mrt}, through exceptional values carried by a set of measure
+\citet[Definition~4]{mrt}, through exceptional values carried by a set of measure
 zero (Section~\ref{sec:counter}). Thus the question is not whether some
 regularity is needed, but which. A necessary and sufficient condition on rates
 with jumps remains open.
@@ -108,7 +129,7 @@ Section~\ref{sec:formulation}}
 Continuous, bounded, uniformly positive (includes smooth rates) & holds &
 Thm.~\ref{thm:continuous}\\
 Separated interfaces with trace condition \eqref{eq:traces}; periodic rate of
-\cite[(1.10)]{mrt} & holds & Thm.~\ref{thm:interfaces}\\
+\citet[(1.10)]{mrt} & holds & Thm.~\ref{thm:interfaces}\\
 Contacts and crossings of interfaces; further families & holds &
 Thms.~\ref{thm:contacts},~\ref{thm:further}\\
 Band of fixed height, including fat Cantor contacts & holds &
@@ -162,15 +183,15 @@ that \(v^\kappa\ge\kappa\) implies \(v^\kappa=+\infty\).
 
 \subsection{Classes of growth rates}
 
-The following definitions are those of \cite{mrt}.
+The following definitions are those of \citet{mrt}.
 
-\begin{definition}[Smooth growth rate, {\cite[Definition 3]{mrt}}]
+\begin{definition}[Smooth growth rate, {\citet[Definition 3]{mrt}}]
 A function \(r\) on \([0,\infty)\times\R\) with \(0<\underline r\le r\le\bar r\),
 continuously differentiable on \((0,\infty)\times\R\) with bounded partial
 derivatives.
 \end{definition}
 
-\begin{definition}[Good growth rate, {\cite[Definition 4]{mrt}}]
+\begin{definition}[Good growth rate, {\citet[Definition 4]{mrt}}]
 A function \(r\) for which there are constants \(0<\underline r<\bar r\) and
 smooth growth rates \(\theta_n\le r\le\Theta_n\), with values in
 \([\underline r,\bar r]\), such that the solutions of
@@ -191,8 +212,8 @@ every positive or negative statement below refers to it. For all \(t\ge0\),
 \end{equation}
 Three points are choices made here: the \(K\) initial individuals at the origin,
 a microscopic representative of the point-source initial condition of
-\cite[(1.8)]{mrt}; the mean \(1+ad\), taken from the assumptions of
-\cite[\S2]{mrt}; and the order of limits with pointwise convergence in
+\citet[(1.8)]{mrt}; the mean \(1+ad\), taken from the assumptions of
+\citet[\S2]{mrt}; and the order of limits with pointwise convergence in
 probability. Appendix~\ref{app:corr} compares each ingredient with the source.
 
 \section{The formula for continuous rates}
@@ -279,14 +300,14 @@ the energy. Condition \eqref{eq:traces} then bounds \(q^+\) along \(f\) by
 \(q^-\) along \(g\) up to a small error.
 \end{proof}
 
-The theorem covers the periodic rate of \cite[(1.10)]{mrt}, equal to \(\mu_+\) on
+The theorem covers the periodic rate of \citet[(1.10)]{mrt}, equal to \(\mu_+\) on
 \([0,\tfrac12)\) and \(\mu_-\) on \([\tfrac12,1)\), extended with period one
 (Figure~\ref{fig:periodic}).
 
 \begin{figure}[ht]
 \centering
 \includegraphics{periodic_rate.pdf}
-\caption{The periodic rate of \cite[(1.10)]{mrt}. A filled dot is the value of
+\caption{The periodic rate of \citet[(1.10)]{mrt}. A filled dot is the value of
 the rate at the jump; an open dot is a value not taken there.}
 \label{fig:periodic}
 \end{figure}
@@ -361,7 +382,7 @@ applies.
 \end{proof}
 
 The rate depends on one variable and is piecewise constant, the kind of function
-mentioned in \cite[Example 1]{mrt} as good.
+mentioned in \citet[Example 1]{mrt} as good.
 
 \subsection{A moving line, uniformly over fine meshes}
 
@@ -483,14 +504,14 @@ limits as \eqref{eq:limit}, to \(R_\kappa(t)=\sup\{x:v^\kappa(t,x)<+\infty\}\).
 \end{proposition}
 
 The formal
-development also relates the front to the differential equation of \cite{mrt} as
+development also relates the front to the differential equation of \citet{mrt} as
 \(\kappa\to0\), under a Lipschitz condition on the velocity, and to the problem
 without cutoff for large \(\kappa\).
 
-\section{Formal verification}
+\section{Methods: formal verification and use of AI}
 
 The results listed in Appendix~\ref{app:lean} are verified in the proof assistant
-Lean~4 \cite{lean}, version 4.33.1, with Mathlib \cite{mathlib} at revision
+Lean~4 \citep{lean}, version 4.33.1, with Mathlib \citep{mathlib} at revision
 \texttt{0df444a360ea}. The audited declarations depend only on the standard axioms
 \texttt{propext}, \texttt{Classical.\allowbreak choice} and
 \texttt{Quot.\allowbreak sound}. The only
@@ -512,17 +533,43 @@ is archived on Zenodo, doi:\href{https://doi.org/10.5281/zenodo.24736291}{10.528
 and in Software Heritage, snapshot of 2 December 2026:
 \begin{center}\texttt{swh:1:snp:06367d7295839c64e3491cf37418fd6d5883e4db}\end{center}
 
-\paragraph{Use of artificial intelligence.} Generative AI systems were used
-extensively to find and write the formal proofs and to draft this manuscript.
+\paragraph{Use of artificial intelligence.} Generative AI systems were used to
+search for and write the Lean~4 formalisation and the proofs it contains, and to
+produce drafts of parts of this manuscript. The systems were Claude Opus~5.5 and
+Claude Sonnet~5.5 (Anthropic) and GPT-6.2 Astra (OpenAI). They are not authors. The
+author checked the formal development with the Lean kernel (axiom audit and kernel
+replay, described above) and takes responsibility for the statements, their
+interpretation and the final text of the manuscript.
 
-\section{Concluding remarks}
+\section{Discussion}
 
-In the formulation studied here, the variational formula with a cutoff holds for
-continuous rates and for broad families of rates with jumps, and fails for good
-growth rates whose exceptional values are invisible to the lattice. A natural way
-to repair the statement is to require continuity, or a condition such as
-\eqref{eq:traces} on discontinuities. Finding a necessary and sufficient condition
-is open. So are other initial conditions and stronger modes of convergence.
+\paragraph{What was established.} In the formulation studied here, the variational
+formula with a cutoff is a correct description of the critical regime for
+continuous rates, and for broad families of rates with jumps. It is not correct for
+every good growth rate of \citet{mrt}. The precise formulation also fixes what
+the original conjecture leaves open: the initial condition, the offspring laws, the
+order of limits and the mode of convergence.
+
+\paragraph{Biological reading.} For an environment without sharp features, the
+formula can be trusted in this regime: it gives the logarithmic density of the
+population, and the cutoff marks where the population is empty. The counterexamples show the other
+side. The formula counts the contribution of a habitat feature, such as a very
+thin strip of higher quality moving with the front, as if the population could
+exploit it. A lattice population does not meet such a feature, and in the example
+of Section~\ref{sec:counter} the formula predicts about \(10^{10}\) individuals
+where the probability of finding one is below \(3\times10^{-6}\). A prediction of
+this kind is a statement about an expected value that is not realised by any
+typical population, and is in the spirit of the atto-fox problem
+\citep{mollison}, in which a model sustains itself on densities far below one
+individual. Which habitat features a finite population can actually
+exploit is the underlying question; the condition on one-sided traces gives a
+partial answer in the cases covered by Section~\ref{sec:jumps}.
+
+\paragraph{Repairing the statement.} A natural way to repair the statement is to
+require continuity, or a condition such as \eqref{eq:traces} on discontinuities.
+Finding a necessary and sufficient condition is open. So are other initial
+conditions, stronger modes of convergence, and higher dimensions, since the
+formulation here is one-dimensional.
 
 \appendix
 
@@ -535,7 +582,7 @@ is open. So are other initial conditions and stronger modes of convergence.
 \renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{@{}L{0.30\linewidth}YL{0.20\linewidth}@{}}
 \toprule
-\textbf{Ingredient} & \textbf{In the source \cite{mrt}} & \textbf{Status}\\
+\textbf{Ingredient} & \textbf{In the source \citet{mrt}} & \textbf{Status}\\
 \midrule
 Reproduction, cap \(K\), sampling of \(r\) & \S1.1 & as stated\\
 Discretised Gaussian migration & equation (1.2) & as stated\\
@@ -586,21 +633,55 @@ Proposition~\ref{prop:front} & \lean{Lip2105.rightmost_front_converges}{Fronts/C
 \end{tabularx}
 \end{table}
 
+\section*{Statements and Declarations}
+
+\paragraph{Funding.} The author received no funding for this work.
+
+\paragraph{Competing interests.} The author has no competing interests to declare.
+
+\paragraph{Data and code availability.} The Lean sources, the verification script
+and the manuscript are available at
+\url{https://github.com/Furiatii/critical-scaling-spreading}, archived on Zenodo
+(doi:10.5281/zenodo.24736291) and in Software Heritage
+(snapshot\linebreak[0] \url{swh:1:snp:06367d7295839c64e3491cf37418fd6d5883e4db}).
+No other data were used.
+
+\paragraph{Author contributions.} The sole author conceived the study, directed
+the work, checked the formal development and wrote the final manuscript.
+
+\paragraph{Ethics approval.} Not applicable.
+
 \begin{thebibliography}{9}
-\bibitem{mrt} P.~Maillard, G.~Raoul and J.~Tourniaire. Spreading speed of locally
-regulated population models in macroscopically heterogeneous environments.
-arXiv:2105.06985v3, 2024.
-\bibitem{champagnat} N.~Champagnat, S.~M\'el\'eard, S.~Mirrahimi and V.~C.~Tran.
-From stochastic individual-based models to free-boundary Hamilton--Jacobi
-equations. arXiv:2604.06516v2, 2026.
-\bibitem{mirrahimi} S.~Mirrahimi, G.~Barles, B.~Perthame and P.~E.~Souganidis.
-Singular Hamilton--Jacobi equation for the tail problem. arXiv:1007.2802v2, 2011.
-\bibitem{lean} L.~de~Moura and S.~Ullrich. The Lean 4 theorem prover and
-programming language. In \emph{Automated Deduction -- CADE 28}, LNAI 12699,
-625--635. Springer, 2021. doi:10.1007/978-3-030-79876-5\_37.
-\bibitem{mathlib} The mathlib Community. The Lean mathematical library. In
-\emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified
-Programs and Proofs}, 367--381, 2020. doi:10.1145/3372885.3373824.
+\bibitem[Brunet and Derrida(1997)]{brunet} Brunet \'E, Derrida B (1997) Shift in the
+velocity of a front due to a cutoff. Phys Rev E 56(3):2597--2604.
+\url{https://doi.org/10.1103/PhysRevE.56.2597}
+\bibitem[Champagnat and M\'el\'eard(2007)]{champagnatmeleard} Champagnat N, M\'el\'eard S
+(2007) Invasion and adaptive evolution for individual-based spatially structured
+populations. J Math Biol 55(2):147--188.
+\url{https://doi.org/10.1007/s00285-007-0072-z}
+\bibitem[Champagnat et al(2026)]{champagnat} Champagnat N, M\'el\'eard S, Mirrahimi S,
+Tran VC (2026) From stochastic individual-based models to free-boundary
+Hamilton--Jacobi equations. arXiv:2604.06516v2.
+\url{https://doi.org/10.48550/arXiv.2604.06516}
+\bibitem[de Moura and Ullrich(2021)]{lean} de Moura L, Ullrich S (2021) The Lean 4
+theorem prover and programming language. In: Automated Deduction -- CADE 28, LNAI
+12699, Springer, pp 625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}
+\bibitem[Hamel et al(2010)]{hamel} Hamel F, Fayard J, Roques L (2010) Spreading speeds
+in slowly oscillating environments. Bull Math Biol 72(5):1166--1191.
+\url{https://doi.org/10.1007/s11538-009-9486-7}
+\bibitem[Maillard et al(2024)]{mrt} Maillard P, Raoul G, Tourniaire J (2024) Spreading
+speed of locally regulated population models in macroscopically heterogeneous
+environments. arXiv:2105.06985v3. \url{https://doi.org/10.48550/arXiv.2105.06985}
+\bibitem[Mirrahimi et al(2012)]{mirrahimi} Mirrahimi S, Barles G, Perthame B,
+Souganidis PE (2012) A singular Hamilton--Jacobi equation modeling the tail problem.
+SIAM J Math Anal 44(6):4297--4319. \url{https://doi.org/10.1137/100819527}
+\bibitem[Mollison(1991)]{mollison} Mollison D (1991) Dependence of epidemic and
+population velocities on basic parameters. Math Biosci 107(2):255--287.
+\url{https://doi.org/10.1016/0025-5564(91)90009-8}
+\bibitem[The mathlib Community(2020)]{mathlib} The mathlib Community (2020) The Lean
+mathematical library. In: Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs, pp 367--381.
+\url{https://doi.org/10.1145/3372885.3373824}
 \end{thebibliography}
 
 \end{document}
