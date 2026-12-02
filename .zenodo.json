@@ -1,0 +1,32 @@
+{
+  "title": "The critical scaling regime of a locally regulated branching random walk: validity and failure of the variational formula (Lean 4 development and manuscript)",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Furiati, Gabriel",
+      "affiliation": "Universidade Federal Fluminense, Brazil"
+    }
+  ],
+  "description": "<p>Lean 4 formalisation and manuscript for the conjecture at the end of Section 1.2 of Maillard, Raoul and Tourniaire, arXiv:2105.06985v3, on the critical scaling regime epsilon log K = kappa of a locally regulated branching random walk.</p><p>In a precise formulation (K individuals at the origin, offspring mean 1 + a dt, iterated limits, pointwise convergence in probability) the variational formula with a cutoff holds for continuous, bounded, uniformly positive growth rates and for several classes of rates with jumps, and fails for the good growth rates of Definition 4 of the source: an explicit rate that differs from a constant on a single line, or at a single point, satisfies the definition and violates the formula.</p><p>The statements are verified in Lean 4 with Mathlib; only the standard axioms propext, Classical.choice and Quot.sound are used. The repository contains the audit and kernel replay script, a report of a complete run, and the manuscript (paper/main.pdf). The manuscript has not been peer reviewed. Generative AI systems were used extensively to find and write the formal proofs and to draft the manuscript.</p>",
+  "keywords": [
+    "branching random walk",
+    "carrying capacity",
+    "Hamilton-Jacobi equation",
+    "spreading speed",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "Apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2105.06985",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "swh:1:snp:06367d7295839c64e3491cf37418fd6d5883e4db",
+      "relation": "isAlternateIdentifier",
+      "scheme": "swh"
+    }
+  ]
+}
