@@ -20,6 +20,21 @@ The Lean files, `verify.py` and `lean-toolchain` of the run are those of commit
 `4b052b02377c229e68efbd653a3ec8bc61df8346` (compared file by file, ignoring line
 endings).
 
+## Independent run from a clean checkout
+
+The workflow `.github/workflows/verify.yml` ran `verify.py` on GitHub Actions
+(Ubuntu), fetching Lean, Mathlib and its cache from scratch, on commit
+`57ad29c`. It completed successfully in 31 minutes 37 seconds:
+[run 46704557455](https://github.com/Furiatii/critical-scaling-spreading/actions/runs/46704557455).
+No Lean file, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` or
+`verify.py` has changed between `4b052b0` and later commits; only the paper, this
+report and the README did.
+
+## Archive
+
+Software Heritage snapshot of the repository, 2 December 2026:
+`swh:1:snp:06367d7295839c64e3491cf37418fd6d5883e4db`.
+
 ## Environment and limitations
 
 * Lean 4.33.1 (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), Windows.
