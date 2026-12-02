@@ -69,6 +69,14 @@ A report of a complete run, with its limitations, is in
 
 [![verify](https://github.com/Furiatii/critical-scaling-spreading/actions/workflows/verify.yml/badge.svg)](https://github.com/Furiatii/critical-scaling-spreading/actions/workflows/verify.yml)
 
+## Citation and archive
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24736291.svg)](https://doi.org/10.5281/zenodo.24736291)
+
+The repository is archived on Zenodo (DOI
+[10.5281/zenodo.24736291](https://doi.org/10.5281/zenodo.24736291)) and in
+Software Heritage (`swh:1:snp:06367d7295839c64e3491cf37418fd6d5883e4db`).
+
 ## Layout
 
 | Folder | Content |

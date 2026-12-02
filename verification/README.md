@@ -32,6 +32,7 @@ report and the README did.
 
 ## Archive
 
+Zenodo, DOI [10.5281/zenodo.24736291](https://doi.org/10.5281/zenodo.24736291).
 Software Heritage snapshot of the repository, 2 December 2026:
 `swh:1:snp:06367d7295839c64e3491cf37418fd6d5883e4db`.
 
